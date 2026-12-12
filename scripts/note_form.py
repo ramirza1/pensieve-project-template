@@ -250,15 +250,19 @@ def _git(*args: str, timeout: int = 60) -> subprocess.CompletedProcess:
 
 
 def git_commit_and_push(path: Path, title: str, verb: str = "Add") -> str:
-    """Commit the note now; push in the background so the form stays responsive."""
+    """Commit the vault (this note plus any other changes) now; push in the background."""
     if not GIT_AUTOPUSH:
         return ""
     if not (VAULT.root / ".git").exists():
         GIT_STATUS.update(state="error", message="Vault is not a git repo, so nothing was pushed.")
         return GIT_STATUS["message"]
     try:
-        _git("add", "--", str(path.relative_to(VAULT.root)))
-        res = _git("commit", "-m", f"{verb} note: {title[:70]}")
+        # Stage everything in the vault, so edits and deletions made in Obsidian go up too
+        _git("add", "-A")
+        others = [ln for ln in _git("status", "--porcelain").stdout.splitlines()
+                  if path.name not in ln]
+        msg = f"{verb} note: {title[:70]}" + (f" (+{len(others)} other vault change{'s' if len(others) != 1 else ''})" if others else "")
+        res = _git("commit", "-m", msg)
         if res.returncode not in (0, 1):   # 1 = nothing to commit
             GIT_STATUS.update(state="error", message=(res.stderr or res.stdout).strip()[:300])
             return "Commit failed: " + GIT_STATUS["message"]

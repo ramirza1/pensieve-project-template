@@ -43,7 +43,8 @@ The folder can be empty. In Obsidian, choose **Open folder as vault** and pick i
 1. Make the vault a git repo with a GitHub remote, and do one manual `git push` so your credentials are saved.
 2. Set `git_autopush: true`.
 
-Each save then commits that one note and pushes in the background. A line under the Save button shows
+Each save then commits everything that's changed in the vault (the new note, plus any edits or
+deletions you made in Obsidian) and pushes in the background. A line under the Save button shows
 "Pushed at 14:02", or the error if a push fails. If you're offline, the note is still saved and
 committed locally, and it goes up with the next save.
 
@@ -120,7 +121,7 @@ On **Save**:
    If a note for the same paper already exists, the new sections are **added to it** instead of creating
    a duplicate. The toast says "Added to existing note", and an **Open in Obsidian** link appears under
    the Save button.
-2. **A git commit + push** of that note, if `git_autopush` is on.
+2. **A git commit + push** of the vault (this note plus any other changes), if `git_autopush` is on.
 3. **A backup log entry** in `data/_form_entries/<bucket>__<subtopic>__<year>_<term>.json`.
 4. **The legacy `.docx`** for that subtopic/semester, if `form.write_docx` is on. This keeps the
    older `.docx`-based search pipeline fed during the transition.
