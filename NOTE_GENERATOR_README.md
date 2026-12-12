@@ -75,6 +75,18 @@ under `data/inbox/notes/`:
 - Text sitting under a theme heading but outside any paper heading is kept in `_Unsorted/` in the vault.
 - A report is written to `data/_local/migration_report.md`. Nothing in `data/` is changed.
 
+It also tidies the old notes:
+- Folder and subtopic names that differ only in spacing, hyphens or capitals (`04_Social Network_…`
+  vs `04_Social_Network_…`) are matched to `taxonomy.csv`.
+- A Heading 3 that is a URL or DOI is attached to the paper above it.
+- A Heading 3 that matches a subtopic name is treated as a subtopic heading.
+- A Heading 3 with no year and nothing under it is skipped (and listed in the report).
+- Pasted citations (`Surname, A. (2022) "Title," in …`) and `Title, Author & Author, 2021` headings are split properly.
+
+Anything specific to your notes goes under `migration:` in `config.yaml`: semester names for old docs,
+subtopic renames, a single subtopic for a whole doc, and whether to add new subtopics to the form.
+There's a commented example in `config.yaml`.
+
 It's safe to re-run: notes are matched by paper, so a second run merges into existing notes instead
 of duplicating them.
 

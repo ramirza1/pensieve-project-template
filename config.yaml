@@ -42,6 +42,18 @@ form:
   write_docx: true
 
 
+# Optional: personal fixes for the one-off scripts/migrate_to_vault.py run.
+# migration:
+#   semester_names:              # docs named like "..._semester 1.docx"
+#     semester 1: Fall 2025
+#     semester 2: Spring 2026
+#   subtopic_renames:            # old heading/folder name -> subtopic in taxonomy.csv
+#     "Old subtopic name": "Subtopic name in taxonomy.csv"
+#   file_subtopics:              # every paper in one doc -> one subtopic
+#     "02_Bucket/Course notes.docx": "Course Name"
+#   add_new_subtopics_to_taxonomy: true   # so the form offers subtopics found in old notes
+
+
 indexing:
   # Set to true to force full reindex
   force_reindex_notes: false
