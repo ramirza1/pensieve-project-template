@@ -82,12 +82,15 @@ class ZoteroPaper:
 
 
 # ---------------------------------------------------------------- HTTP
+# Zotero drops requests whose User-Agent looks like a web browser ("Mozilla/..."),
+# so we always send our own.
 
 def _get(api: str, path: str, params: dict | None = None, timeout: float = 30) -> tuple[list | dict, dict]:
     url = api.rstrip("/") + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Zotero-API-Version": "3", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"Zotero-API-Version": "3", "Accept": "application/json",
+                                                "User-Agent": "pensieve"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             body = r.read().decode("utf-8")
